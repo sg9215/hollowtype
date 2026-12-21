@@ -32,3 +32,10 @@ All notable changes to this project are documented here. Format follows
   regressions).
 - Demo pipeline (`demo/run_demo.py`) writing a markdown audit report.
 - Threat model, security policy, MIT license, CI workflow.
+
+### Fixed
+
+- CI: removed `tests/__init__.py` - with it present, pytest resolves test
+  modules as a package and `from conftest import ...` fails on a clean
+  checkout (ModuleNotFoundError); removal restores the plain-directory
+  import mode the suite was developed and verified under.
