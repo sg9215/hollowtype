@@ -1,0 +1,2 @@
+# Runtime dependencies: NONE - hollowtype is stdlib-only by design
+# (see SECURITY.md). This file exists to state that explicitly.

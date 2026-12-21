@@ -1,0 +1,26 @@
+# Example: gate a repository's agent-instruction files in CI.
+# Drop this job into your workflow, next to your test job.
+name: agent-file-hygiene
+
+on: [push, pull_request]
+
+jobs:
+  invisible-characters:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install hollowtype  # or: pip install git+https://github.com/sg9215/hollowtype
+      - name: Audit every file agents read as instructions
+        run: |
+          FILES=$(ls AGENTS.md CLAUDE.md SKILL.md .cursorrules .mcp.json 2>/dev/null || true)
+          if [ -z "$FILES" ]; then
+            echo "no agent-instruction files found; nothing to audit"
+            exit 0
+          fi
+          python -m hollowtype scan $FILES --fail-on HIGH
+      - name: Engine self-check
+        run: python -m hollowtype selfcheck
